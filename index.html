@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هلو طلاب - Hello Students</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap');
+        
+        :root {
+            --primary: #4f46e5;
+            --secondary: #ec4899;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #0f172a;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* Motion Graphic Background */
+        .bg-animate {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: float 20s infinite alternate;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 100px) scale(1.5); }
+        }
+
+        .card-motion {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-motion:hover {
+            transform: translateY(-15px) scale(1.05);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--secondary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .btn-grad {
+            background: linear-gradient(90deg, #4f46e5, #ec4899);
+            transition: 0.3s;
+        }
+        
+        .btn-grad:hover {
+            filter: brightness(1.2);
+            transform: scale(1.05);
+        }
+
+        .shake { animation: shake 0.5s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <div class="bg-animate">
+        <div class="floating-circle" style="width: 400px; height: 400px; top: -10%; left: -10%;"></div>
+        <div class="floating-circle" style="width: 300px; height: 300px; bottom: -5%; right: -5%; animation-delay: -5s;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="p-6 flex justify-between items-center bg-white/5 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-gradient-to-tr from-indigo-500 to-pink-500 rounded-xl flex items-center justify-center text-2xl animate-pulse">
+                👋
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-tight">هلو طلاب</h1>
+        </div>
+        <div id="score-container" class="hidden bg-white/10 px-6 py-2 rounded-2xl border border-white/20">
+            <span class="text-gray-400 ml-2 text-sm">مجموع النقاط:</span>
+            <span id="current-score" class="text-2xl font-black text-yellow-400">0</span>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto p-6 max-w-5xl">
+        
+        <!-- Main Menu -->
+        <div id="main-menu" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 py-10">
+            <!-- Alphabet -->
+            <div onclick="startCategory('alphabet')" class="card-motion p-8 rounded-3xl cursor-pointer group text-center">
+                <div class="text-6xl mb-6 group-hover:rotate-12 transition-transform">🔤</div>
+                <h2 class="text-2xl font-bold mb-2">الحروف الإنجليزية</h2>
+                <p class="text-indigo-300">English Alphabet (A-Z)</p>
+            </div>
+
+            <!-- Numbers -->
+            <div onclick="startCategory('numbers')" class="card-motion p-8 rounded-3xl cursor-pointer group text-center">
+                <div class="text-6xl mb-6 group-hover:rotate-12 transition-transform">🔢</div>
+                <h2 class="text-2xl font-bold mb-2">الأرقام الصوتية</h2>
+                <p class="text-indigo-300">Numbers 1-100</p>
+            </div>
+
+            <!-- Iraq -->
+            <div onclick="startCategory('iraq')" class="card-motion p-8 rounded-3xl cursor-pointer group text-center">
+                <div class="text-6xl mb-6 group-hover:rotate-12 transition-transform">🇮🇶</div>
+                <h2 class="text-2xl font-bold mb-2">محافظات العراق</h2>
+                <p class="text-indigo-300">All 18 Provinces</p>
+            </div>
+
+            <!-- Verbs -->
+            <div onclick="startCategory('verbs')" class="card-motion p-8 rounded-3xl cursor-pointer group text-center">
+                <div class="text-6xl mb-6 group-hover:rotate-12 transition-transform">🏃‍♂️</div>
+                <h2 class="text-2xl font-bold mb-2">الأفعال الأساسية</h2>
+                <p class="text-indigo-300">Common English Verbs</p>
+            </div>
+
+            <!-- Flags -->
+            <div onclick="startCategory('flags')" class="card-motion p-8 rounded-3xl cursor-pointer group text-center">
+                <div class="text-6xl mb-6 group-hover:rotate-12 transition-transform">🚩</div>
+                <h2 class="text-2xl font-bold mb-2">أعلام الدول</h2>
+                <p class="text-indigo-300">World Flags</p>
+            </div>
+
+            <!-- Animals -->
+            <div onclick="startCategory('animals')" class="card-motion p-8 rounded-3xl cursor-pointer group text-center">
+                <div class="text-6xl mb-6 group-hover:rotate-12 transition-transform">🦁</div>
+                <h2 class="text-xl font-bold mb-2">الحيوانات البرية</h2>
+                <p class="text-indigo-300">Wild Animals</p>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="hidden">
+            <button onclick="showMainMenu()" class="mb-6 flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-chevron-right"></i> الرجوع للقائمة الرئيسية
+            </button>
+
+            <div class="bg-white/10 backdrop-blur-xl rounded-[40px] p-10 border border-white/10 shadow-2xl relative overflow-hidden">
+                <div id="progress-bar" class="absolute top-0 left-0 h-1 bg-gradient-to-r from-indigo-500 to-pink-500 transition-all duration-500" style="width: 0%"></div>
+                
+                <div id="question-content" class="text-center py-10">
+                    <!-- Dynamic Content -->
+                </div>
+
+                <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+                    <!-- Dynamic Options -->
+                </div>
+
+                <div id="feedback" class="mt-8 p-4 rounded-2xl hidden text-center font-bold text-xl"></div>
+                
+                <div class="flex justify-center mt-10">
+                    <button id="next-btn" onclick="nextQuestion()" class="btn-grad px-12 py-4 rounded-full font-bold text-xl hidden shadow-lg">
+                        استمرار <i class="fas fa-arrow-left mr-3"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="p-8 text-center bg-black/20 mt-10">
+        <p class="text-gray-500">© 2025 جميع الحقوق محفوظة لـ <span class="text-indigo-400 font-bold">رويا واثر</span></p>
+    </footer>
+
+    <script>
+        const numberWords = {
+            0: "Zero", 1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine",
+            10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen",
+            20: "Twenty", 30: "Thirty", 40: "Forty", 50: "Fifty", 60: "Sixty", 70: "Seventy", 80: "Eighty", 90: "Ninety"
+        };
+
+        function getNumWord(n) {
+            if (n <= 19) return numberWords[n];
+            if (n < 100) {
+                let ten = Math.floor(n / 10) * 10;
+                let unit = n % 10;
+                return numberWords[ten] + (unit !== 0 ? " " + numberWords[unit] : "");
+            }
+            if (n === 100) return "One Hundred";
+            return n.toString();
+        }
+
+        const data = {
+            alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => ({ q: l, a: l })),
+            numbers: Array.from({length: 100}, (_, i) => ({ q: "🔊", a: getNumWord(i+1), val: i+1 })),
+            iraq: [
+                {q: "بغداد", a: "Baghdad"}, {q: "البصرة", a: "Basra"}, {q: "نينوى", a: "Nineveh"},
+                {q: "أربيل", a: "Erbil"}, {q: "النجف", a: "Najaf"}, {q: "كربلاء", a: "Karbala"},
+                {q: "ذي قار", a: "Dhi Qar"}, {q: "الأنبار", a: "Anbar"}, {q: "بابل", a: "Babylon"},
+                {q: "السليمانية", a: "Sulaymaniyah"}, {q: "كركوك", a: "Kirkuk"}, {q: "صلاح الدين", a: "Salah al-Din"},
+                {q: "ديالى", a: "Diyala"}, {q: "واسط", a: "Wasit"}, {q: "ميسان", a: "Maysan"},
+                {q: "القادسية", a: "Al-Qadisiyah"}, {q: "المثنى", a: "Al-Muthanna"}, {q: "دهوك", a: "Dohuk"}
+            ],
+            verbs: [
+                {q: "🏃‍♂️", a: "Run"}, {q: "🍎", a: "Eat"}, {q: "💧", a: "Drink"}, {q: "😴", a: "Sleep"},
+                {q: "🚶‍♂️", a: "Walk"}, {q: "📖", a: "Read"}, {q: "✍️", a: "Write"}, {q: "🎮", a: "Play"},
+                {q: "🛑", a: "Stop"}, {q: "🏊‍♂️", a: "Swim"}, {q: "🗣️", a: "Speak"}, {q: "👂", a: "Listen"}
+            ],
+            flags: [
+                {q: "🇮🇶", a: "Iraq"}, {q: "🇸🇦", a: "Saudi Arabia"}, {q: "🇬🇧", a: "United Kingdom"},
+                {q: "🇺🇸", a: "USA"}, {q: "🇫🇷", a: "France"}, {q: "🇯🇵", a: "Japan"},
+                {q: "🇧🇷", a: "Brazil"}, {q: "🇪🇬", a: "Egypt"}, {q: "🇹🇷", a: "Turkey"}
+            ],
+            animals: [
+                {q: "🦁", a: "Lion"}, {q: "🐯", a: "Tiger"}, {q: "🐘", a: "Elephant"},
+                {q: "🦒", a: "Giraffe"}, {q: "🦓", a: "Zebra"}, {q: "🐒", a: "Monkey"},
+                {q: "🦅", a: "Eagle"}, {q: "🐺", a: "Wolf"}, {q: "🐍", a: "Snake"}
+            ]
+        };
+
+        let currentCat = [];
+        let currentIndex = 0;
+        let score = 0;
+        let activeKey = '';
+
+        function speak(text) {
+            const ut = new SpeechSynthesisUtterance(text);
+            ut.lang = 'en-US';
+            window.speechSynthesis.speak(ut);
+        }
+
+        function showMainMenu() {
+            document.getElementById('main-menu').classList.remove('hidden');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('score-container').classList.add('hidden');
+        }
+
+        function startCategory(key) {
+            activeKey = key;
+            currentCat = [...data[key]].sort(() => Math.random() - 0.5);
+            
+            // Limit session length for numbers to keep it fresh
+            if(key === 'numbers') currentCat = currentCat.slice(0, 15);
+
+            currentIndex = 0;
+            score = 0;
+            updateScore();
+            
+            document.getElementById('main-menu').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            document.getElementById('score-container').classList.remove('hidden');
+            
+            renderQuestion();
+        }
+
+        function updateScore() {
+            document.getElementById('current-score').innerText = score;
+        }
+
+        function renderQuestion() {
+            const item = currentCat[currentIndex];
+            const content = document.getElementById('question-content');
+            const optionsDiv = document.getElementById('options-grid');
+            const feedback = document.getElementById('feedback');
+            const nextBtn = document.getElementById('next-btn');
+
+            feedback.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            optionsDiv.innerHTML = '';
+            
+            // Progress Bar
+            document.getElementById('progress-bar').style.width = `${((currentIndex) / currentCat.length) * 100}%`;
+
+            if(activeKey === 'numbers') {
+                content.innerHTML = `
+                    <div class="text-9xl mb-6 cursor-pointer hover:scale-110 transition-transform text-indigo-400" onclick="speak('${item.a}')">
+                        <i class="fas fa-volume-up"></i>
+                    </div>
+                    <p class="text-2xl text-gray-300">استمع واختر الكلمة الصحيحة</p>
+                `;
+                speak(item.a);
+            } else {
+                content.innerHTML = `
+                    <div class="text-9xl mb-6 animate-bounce text-white">${item.q}</div>
+                    <p class="text-2xl text-gray-300">ما معنى هذا بالإنجليزية؟</p>
+                `;
+                // Auto speak the Arabic word if it's Iraq provinces or the emoji name
+                if(activeKey !== 'alphabet') setTimeout(() => speak(item.a), 500);
+            }
+
+            // Generate Wrong Options
+            let choices = [item.a];
+            while(choices.length < 4) {
+                let randomItem = data[activeKey][Math.floor(Math.random() * data[activeKey].length)].a;
+                if(!choices.includes(randomItem)) choices.push(randomItem);
+            }
+            choices.sort(() => Math.random() - 0.5);
+
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = "bg-white/5 hover:bg-white/20 border border-white/10 p-6 rounded-2xl text-2xl font-bold transition-all transform hover:scale-[1.02]";
+                btn.innerText = choice;
+                btn.onclick = () => check(choice, item.a, btn);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function check(selected, correct, btn) {
+            const feedback = document.getElementById('feedback');
+            const nextBtn = document.getElementById('next-btn');
+            const btns = document.querySelectorAll('#options-grid button');
+            
+            btns.forEach(b => b.disabled = true);
+            feedback.classList.remove('hidden');
+
+            if(selected === correct) {
+                btn.classList.add('bg-green-500', 'border-green-400', 'text-white');
+                feedback.innerHTML = "أحسنت! إجابة ذكية 🌟";
+                feedback.className = "mt-8 p-4 rounded-2xl text-center font-bold text-xl bg-green-500/20 text-green-400 border border-green-500/50";
+                score += 10;
+                speak("Excellent");
+            } else {
+                btn.classList.add('bg-red-500', 'border-red-400', 'text-white', 'shake');
+                feedback.innerHTML = `خطأ! الإجابة الصحيحة هي: <span class="underline">${correct}</span>`;
+                feedback.className = "mt-8 p-4 rounded-2xl text-center font-bold text-xl bg-red-500/20 text-red-400 border border-red-500/50";
+                speak("Try again");
+            }
+
+            updateScore();
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if(currentIndex >= currentCat.length) {
+                showFinish();
+            } else {
+                renderQuestion();
+            }
+        }
+
+        function showFinish() {
+            const content = document.getElementById('question-content');
+            const optionsDiv = document.getElementById('options-grid');
+            const nextBtn = document.getElementById('next-btn');
+            
+            document.getElementById('progress-bar').style.width = `100%`;
+            optionsDiv.innerHTML = '';
+            nextBtn.classList.add('hidden');
+            
+            content.innerHTML = `
+                <div class="text-9xl mb-6">👑</div>
+                <h2 class="text-5xl font-black mb-4 bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">كفووو يا بطل!</h2>
+                <p class="text-2xl text-gray-300 mb-8">لقد أكملت التحدي بنجاح</p>
+                <div class="text-4xl font-bold text-white bg-white/10 d-inline-block px-10 py-5 rounded-3xl border border-white/20">
+                    مجموعك النهائي: ${score}
+                </div>
+                <div class="mt-10">
+                    <button onclick="showMainMenu()" class="btn-grad px-10 py-4 rounded-full text-xl font-bold">
+                        العودة للرئيسية
+                    </button>
+                </div>
+            `;
+            speak("Congratulations! You are a hero.");
+        }
+    </script>
+</body>
+</html>
